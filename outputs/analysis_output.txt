@@ -1,0 +1,42 @@
+Members: 330  train: 231  test: 99
+Average extras spend (all members): $26.01
+
+Within-group spread (sum of squared distances, scaled features)
+ k  train_spread  test_spread
+ 1        1386.0        600.7
+ 2         950.3        403.6
+ 3         611.5        284.2
+ 4         336.0        150.0
+ 5         310.5        141.4
+ 6         286.6        136.2
+ 7         270.8        125.2
+ 8         254.6        125.3
+
+Test members: spread at k=1 (baseline) 600.7, at k=4 (v1) 150.0, a 75% drop
+
+Group centers (average training member per group, original units)
+          age  visits_per_month  avg_visit_minutes  classes_per_month  months_member  monthly_extras_spend
+Group 1  27.3               3.0               40.7                0.9            5.8                   9.0
+Group 2  64.2              12.0               46.5                3.9           57.8                  17.4
+Group 3  33.2              16.0               64.5                0.9           30.3                  24.9
+Group 4  42.6               9.4               55.1                7.0           24.0                  47.3
+
+All 330 members by segment
+            name   age  visits_per_month  avg_visit_minutes  classes_per_month  months_member  monthly_extras_spend  members  share_under_20  credit_net_all  gets_credit
+segment                                                                                                                                                                  
+1        Group 1  27.6               3.1               40.4                0.9            6.3                   9.3       70            0.84           185.0         True
+2        Group 2  64.0              12.0               47.0                3.9           58.7                  16.4       60            0.62           -45.0        False
+3        Group 3  33.3              16.0               64.4                0.9           29.9                  24.6      109            0.39          -445.0        False
+4        Group 4  41.9               9.1               55.4                6.9           22.9                  46.9       91            0.01          -895.0        False
+
+Training-member net per segment if credited: {1: 110.0, 2: -45.0, 3: -325.0, 4: -595.0}
+Segments that get the credit: ['Group 1']
+
+New member {'age': 30, 'visits_per_month': 4, 'avg_visit_minutes': 42, 'classes_per_month': 1, 'months_member': 5, 'monthly_extras_spend': 10}
+  -> segment: Group 1, gets credit: yes
+
+Monthly net from the $10 credit, member by member (all 330 members)
+                         plan  members_credited  credit_cost  monthly_net
+ Baseline: credit to everyone               330         3300      -1200.0
+v1: credit to chosen segments                70          700        185.0
+Difference: $+1,385 a month
