@@ -39,8 +39,8 @@ EXTRA_SPEND_IF_CREDIT = 25  # members under $20 spend $25 more with the credit
 MARGIN = 0.60  # 60% margin on extras
 
 # Segment names, in order Group 1..4 (groups are numbered from lowest to highest
-# average extras spend). Replace with your own names and rerun.
-SEGMENT_NAMES = {1: "Group 1", 2: "Group 2", 3: "Group 3", 4: "Group 4"}
+# average extras spend).
+SEGMENT_NAMES = {1: "Newcomers", 2: "Veterans", 3: "Regulars", 4: "Class Spenders"}
 
 NEW_MEMBER = {
     "age": 30,
@@ -283,8 +283,8 @@ plt.close(fig)
 
 
 # ------------------------------------------------------------ table images
-def table_image(header, rows, path, bold_last=False, col_widths=None, height=None):
-    fig, ax = plt.subplots(figsize=(9, height or 0.5 + 0.45 * (len(rows) + 1)))
+def table_image(header, rows, path, bold_last=False, col_widths=None, width=9):
+    fig, ax = plt.subplots(figsize=(width, 0.5 + 0.45 * (len(rows) + 1)))
     ax.axis("off")
     t = ax.table(
         cellText=rows,
@@ -331,7 +331,8 @@ table_image(
         ["New member"] + ["◀ here" if s == seg_name else "" for s in seg_cols],
     ],
     OUT / "table_segments.png",
-    col_widths=[0.34] + [0.66 / CHOSEN_K] * CHOSEN_K,
+    col_widths=[0.26] + [0.74 / CHOSEN_K] * CHOSEN_K,
+    width=11.5,
 )
 
 table_image(

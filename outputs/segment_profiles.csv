@@ -1,5 +1,5 @@
 segment,name,age,visits_per_month,avg_visit_minutes,classes_per_month,months_member,monthly_extras_spend,members,share_under_20,credit_net_all,gets_credit
-1,Group 1,27.6,3.1,40.4,0.9,6.3,9.3,70,0.84,185.0,True
-2,Group 2,64.0,12.0,47.0,3.9,58.7,16.4,60,0.62,-45.0,False
-3,Group 3,33.3,16.0,64.4,0.9,29.9,24.6,109,0.39,-445.0,False
-4,Group 4,41.9,9.1,55.4,6.9,22.9,46.9,91,0.01,-895.0,False
+1,Newcomers,27.6,3.1,40.4,0.9,6.3,9.3,70,0.84,185.0,True
+2,Veterans,64.0,12.0,47.0,3.9,58.7,16.4,60,0.62,-45.0,False
+3,Regulars,33.3,16.0,64.4,0.9,29.9,24.6,109,0.39,-445.0,False
+4,Class Spenders,41.9,9.1,55.4,6.9,22.9,46.9,91,0.01,-895.0,False
